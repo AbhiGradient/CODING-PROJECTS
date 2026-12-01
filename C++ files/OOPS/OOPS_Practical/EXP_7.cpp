@@ -1,53 +1,73 @@
 #include <iostream>
+#include <string>
 using namespace std;
 
-class Student;
-
-class Result
+class STUDENT
 {
+    string name;
     int marks;
 
 public:
-    Result()
+    void input()
     {
-        marks = 85;
+        cout << "Enter student name: ";
+        cin >> name;
+
+        cout << "Enter marks: ";
+        cin >> marks;
     }
 
-    friend void displayMarks(Result r);
-    friend class Student;
+    friend void display(STUDENT s);
+    friend class RESULT;
 };
 
-class Student
+void display(STUDENT s)
 {
-    int rollNo;
-
-public:
-    Student()
-    {
-        rollNo = 101;
-    }
-
-    void display(Result r)
-    {
-        cout << "Roll Number = " << rollNo << endl;
-        cout << "Marks = " << r.marks << endl;
-    }
-};
-
-void displayMarks(Result r)
-{
-    cout << "Marks using friend function = " << r.marks << endl;
+    cout << "\n[Friend Function: display()]" << endl;
+    cout << "Name  : " << s.name << endl;
+    cout << "Marks : " << s.marks << endl;
 }
+
+class RESULT
+{
+public:
+    void grade(STUDENT s)
+    {
+        cout << "\n[Friend Class: RESULT]" << endl;
+        cout << "Marks accessed by RESULT: " << s.marks << endl;
+
+        cout << "Grade : ";
+
+        if (s.marks >= 90)
+            cout << "A+" << endl;
+        else if (s.marks >= 75)
+            cout << "A" << endl;
+        else
+            cout << "B" << endl;
+    }
+};
 
 int main()
 {
-    Result r;
-    Student s;
+    STUDENT s[3];
+    RESULT r;
 
-    displayMarks(r);
+    cout << "FRIEND FUNCTION AND FRIEND CLASS" << endl;
 
-    cout << "\nUsing friend class:" << endl;
-    s.display(r);
+    for (int i = 0; i < 3; i++)
+    {
+        cout << "\nEnter details for Student " << i + 1 << endl;
+        s[i].input();
+    }
+
+    for (int i = 0; i < 3; i++)
+    {
+        cout << "\n========== STUDENT " << i + 1
+             << " ==========" << endl;
+
+        display(s[i]);
+        r.grade(s[i]);
+    }
 
     return 0;
 }

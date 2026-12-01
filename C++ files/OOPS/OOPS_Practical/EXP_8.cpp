@@ -1,168 +1,212 @@
 #include <iostream>
+#include <string>
 using namespace std;
 
-class Person
+class PERSON
 {
 protected:
-    char name[30];
+    string name;
 
 public:
-    Person()
+    PERSON()
     {
-        cout << "Person constructor called" << endl;
+        cout << "PERSON constructor called" << endl;
     }
 
-    ~Person()
+    void inputName()
     {
-        cout << "Person destructor called" << endl;
+        cout << "Enter name: ";
+        cin >> name;
+    }
+
+    virtual void display()
+    {
+        cout << "Name   : " << name << endl;
+    }
+
+    virtual ~PERSON()
+    {
+        cout << "PERSON destructor called" << endl;
     }
 };
 
-class Student : virtual public Person
+// Single inheritance
+class STUDENT : virtual public PERSON
 {
 protected:
-    int rollNo;
+    int roll;
 
 public:
-    Student()
+    STUDENT() : roll(0)
     {
-        cout << "Student constructor called" << endl;
+        cout << "STUDENT constructor called" << endl;
     }
 
-    void setStudent()
+    void inputRoll()
     {
-        cout << "Enter student name: ";
-        cin >> name;
-
         cout << "Enter roll number: ";
-        cin >> rollNo;
+        cin >> roll;
     }
 
-    void display()
+    void display() override
     {
-        cout << "Student Name = " << name << endl;
-        cout << "Roll Number = " << rollNo << endl;
+        cout << "Name   : " << name << endl;
+        cout << "Roll   : " << roll << endl;
     }
 
-    ~Student()
+    ~STUDENT()
     {
-        cout << "Student destructor called" << endl;
+        cout << "STUDENT destructor called" << endl;
     }
 };
 
-class Teacher : virtual public Person
+// Multilevel inheritance
+class RESULT : public STUDENT
+{
+    int marks;
+
+public:
+    RESULT() : marks(0)
+    {
+        cout << "RESULT constructor called" << endl;
+    }
+
+    void inputMarks()
+    {
+        cout << "Enter marks: ";
+        cin >> marks;
+    }
+
+    void display() override
+    {
+        STUDENT::display();
+        cout << "Marks  : " << marks << endl;
+    }
+
+    ~RESULT()
+    {
+        cout << "RESULT destructor called" << endl;
+    }
+};
+
+// Hierarchical and multiple inheritance
+class TEACHER : virtual public PERSON
 {
 protected:
-    int id;
+    string subject;
 
 public:
-    Teacher()
+    TEACHER()
     {
-        cout << "Teacher constructor called" << endl;
+        cout << "TEACHER constructor called" << endl;
     }
 
-    void setTeacher()
+    void inputSubject()
     {
-        cout << "Enter teacher name: ";
-        cin >> name;
-
-        cout << "Enter teacher ID: ";
-        cin >> id;
+        cout << "Enter subject: ";
+        cin >> subject;
     }
 
-    void display()
+    void display() override
     {
-        cout << "Teacher Name = " << name << endl;
-        cout << "Teacher ID = " << id << endl;
+        cout << "Name    : " << name << endl;
+        cout << "Subject : " << subject << endl;
     }
 
-    ~Teacher()
+    ~TEACHER()
     {
-        cout << "Teacher destructor called" << endl;
+        cout << "TEACHER destructor called" << endl;
     }
 };
 
-class Monitor : public Student, public Teacher
+// Hybrid inheritance
+// STUDENT and TEACHER share one virtual PERSON base
+class TEACHING_ASSISTANT : public STUDENT, public TEACHER
 {
 public:
-    Monitor()
+    TEACHING_ASSISTANT()
     {
-        cout << "Monitor constructor called" << endl;
+        cout << "TEACHING_ASSISTANT constructor called" << endl;
     }
 
-    void setMonitor()
+    void display() override
     {
-        cout << "Enter monitor name: ";
-        cin >> name;
-
-        cout << "Enter roll number: ";
-        cin >> rollNo;
-
-        cout << "Enter teacher ID: ";
-        cin >> id;
+        cout << "Name    : " << name << endl;
+        cout << "Roll    : " << roll << endl;
+        cout << "Subject : " << subject << endl;
     }
 
-    void display()
+    ~TEACHING_ASSISTANT()
     {
-        cout << "\nMonitor Information" << endl;
-        cout << "Name = " << name << endl;
-        cout << "Roll Number = " << rollNo << endl;
-        cout << "Teacher ID = " << id << endl;
-    }
-
-    ~Monitor()
-    {
-        cout << "Monitor destructor called" << endl;
+        cout << "TEACHING_ASSISTANT destructor called" << endl;
     }
 };
 
-class College : public Student
+// Demonstrating ambiguity in multiple inheritance
+class A
 {
 public:
-    void collegeDisplay()
+    void show()
     {
-        cout << "\nCollege Student" << endl;
-        cout << "Name = " << name << endl;
-        cout << "Roll Number = " << rollNo << endl;
+        cout << "Show function of class A" << endl;
     }
 };
 
-class FinalStudent : public College
+class B
 {
 public:
-    void finalDisplay()
+    void show()
     {
-        cout << "\nMultilevel Inheritance" << endl;
-        cout << "Name = " << name << endl;
-        cout << "Roll Number = " << rollNo << endl;
+        cout << "Show function of class B" << endl;
     }
+};
+
+class C : public A, public B
+{
 };
 
 int main()
 {
-    cout << "Single Inheritance" << endl;
+    cout << "\n1. SINGLE INHERITANCE" << endl;
 
-    Student s;
-    s.setStudent();
+    STUDENT s;
+    s.inputName();
+    s.inputRoll();
     s.display();
 
-    cout << "\nMultilevel Inheritance" << endl;
+    cout << "\n2. MULTILEVEL INHERITANCE" << endl;
 
-    FinalStudent f;
-    f.setStudent();
-    f.finalDisplay();
+    RESULT r;
+    r.inputName();
+    r.inputRoll();
+    r.inputMarks();
+    r.display();
 
-    cout << "\nHierarchical Inheritance" << endl;
+    cout << "\n3. HIERARCHICAL INHERITANCE" << endl;
 
-    College c;
-    c.setStudent();
-    c.collegeDisplay();
+    TEACHER t;
+    t.inputName();
+    t.inputSubject();
+    t.display();
 
-    cout << "\nMultiple and Hybrid Inheritance" << endl;
+    cout << "\n4. MULTIPLE AND HYBRID INHERITANCE" << endl;
 
-    Monitor m;
-    m.setMonitor();
-    m.display();
+    TEACHING_ASSISTANT ta;
+    ta.inputName();
+    ta.inputRoll();
+    ta.inputSubject();
+    ta.display();
+
+    cout << "\n5. AMBIGUITY RESOLUTION" << endl;
+
+    C obj;
+
+    // obj.show(); // Error: ambiguous call
+
+    obj.A::show();
+    obj.B::show();
+
+    cout << "\nEND OF PROGRAM" << endl;
 
     return 0;
 }

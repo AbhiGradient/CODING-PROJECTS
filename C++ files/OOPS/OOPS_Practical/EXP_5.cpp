@@ -15,6 +15,7 @@ public:
         cin >> name;
 
         cout << "Enter marks of 5 subjects: ";
+
         for (int i = 0; i < 5; i++)
         {
             cin >> marks[i];
@@ -23,40 +24,72 @@ public:
         maximum = 500;
     }
 
-    void calculate()
+    void calculateTotal()
     {
         total = 0;
 
         for (int i = 0; i < 5; i++)
         {
-            total = total + marks[i];
+            total += marks[i];
         }
+    }
+
+    float calculateAverage()
+    {
+        return (float)total / 5;
+    }
+
+    float calculatePercentage()
+    {
+        return (float)total / maximum * 100;
     }
 
     void display()
     {
-        cout << "\nStudent Name = " << name << endl;
-        cout << "Marks = ";
+        cout << "\n========================================\n";
+        cout << "           STUDENT REPORT CARD          \n";
+        cout << "========================================\n";
+
+        cout << "Student Name    : " << name << endl;
+        cout << "----------------------------------------\n";
+        cout << "Subject         Marks Obtained\n";
+        cout << "----------------------------------------\n";
 
         for (int i = 0; i < 5; i++)
         {
-            cout << marks[i] << " ";
+            cout << "Subject " << i + 1 << "       " << marks[i] << endl;
         }
 
-        cout << endl;
-        cout << "Total Marks = " << total << endl;
-        cout << "Maximum Marks = " << maximum << endl;
-        cout << "Average Marks = " << (float)total / 5 << endl;
+        cout << "----------------------------------------\n";
+        cout << "Total Marks     : " << total << " / " << maximum << endl;
+        cout << "Average Marks   : " << calculateAverage() << endl;
+        cout << "Percentage      : " << calculatePercentage() << "%\n";
+        cout << "========================================\n";
     }
 };
 
 int main()
 {
-    STUDENT s;
+    int n;
 
-    s.assign();
-    s.calculate();
-    s.display();
+    cout << "Enter number of students: ";
+    cin >> n;
+
+    STUDENT s[n];
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << "\nEnter details for Student " << i + 1 << endl;
+        cout << "----------------------------------------\n";
+
+        s[i].assign();
+        s[i].calculateTotal();
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        s[i].display();
+    }
 
     return 0;
 }
